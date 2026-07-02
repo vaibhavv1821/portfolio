@@ -309,11 +309,13 @@
 
     /* Projects */
     #projects h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 30px; }
-    .project-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .project-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
     .project {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
       transition: transform var(--t-fast) ease, border-color var(--t-med), box-shadow var(--t-med);
       transform-style: preserve-3d;
+      display: flex;
+      flex-direction: column;
     }
     .project:hover, .project:focus-within {
       border-color: var(--accent-2);
@@ -322,10 +324,23 @@
     .project-chrome { display: flex; gap: 7px; padding: 12px 16px; background: #1a1a22; border-bottom: 1px solid var(--border); }
     .project img { width: 100%; height: 180px; object-fit: cover; background: #1a1a22; transition: transform 0.6s; }
     .project:hover img { transform: scale(1.06); }
-    .project-body { padding: 20px; }
-    .project-body h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .project-body p { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 16px; }
-    .project-links { display: flex; gap: 18px; font-family: var(--font-mono); font-size: 0.85rem; }
+    .project-body { padding: 22px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+    .project-body h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .project-stack {
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-faint);
+      margin-bottom: 14px; line-height: 1.5;
+    }
+    .project-stack .label { color: var(--accent-2); }
+    .project-desc {
+      color: var(--text-dim); font-size: 0.92rem; margin: 0 0 18px; padding-left: 0;
+      display: flex; flex-direction: column; gap: 8px; flex: 1;
+    }
+    .project-desc li { position: relative; padding-left: 18px; }
+    .project-desc li::before {
+      content: '▸'; position: absolute; left: 0; top: 0; color: var(--accent);
+      font-size: 0.85em;
+    }
+    .project-links { display: flex; gap: 18px; font-family: var(--font-mono); font-size: 0.85rem; margin-top: auto; }
     .project-links a { color: var(--accent-2); border-bottom: 1px solid transparent; transition: border-color var(--t-fast); }
     .project-links a:hover, .project-links a:focus-visible { border-color: var(--accent-2); }
 
@@ -399,7 +414,7 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <nav>
-    <div class="logo">vaibhav<span>.</span>dev</div>
+    <div class="logo">vaibhav<span>.</span>Gatlewar</div>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
       <span></span>
     </button>
@@ -416,7 +431,7 @@
     <section id="home">
       <div class="hero-grid">
         <div>
-          <p class="hero-kicker">$ whoami<span class="cursor" aria-hidden="true"></span></p>
+          <!-- <p class="hero-kicker">$ whoami<span class="cursor" aria-hidden="true"></span></p> -->
           <h1 id="typedHeading" aria-label="Hello, I'm Vaibhav">Hello, I'm <span class="highlight">Vaibhav</span></h1>
           <p class="lead">Aspiring software developer focused on Java and web development. I turn ideas into fast, usable products — and enjoy the debugging almost as much as the shipping.</p>
           <div class="hero-actions">
@@ -481,14 +496,25 @@
             <span class="terminal-dot yellow"></span>
             <span class="terminal-dot green"></span>
           </div>
-          <img src="https://via.placeholder.com/400x200" alt="Screenshot of the AI Resume Builder app" width="400" height="200" loading="lazy" decoding="async">
+          <!-- <img src="https://via.placeholder.com/400x200" alt="Screenshot of the Quickserve local service finder platform" width="400" height="200" loading="lazy" decoding="async"> -->
           <div class="project-body">
-            <h3>AI Resume Builder</h3>
-            <p>An intelligent resume generator using AI and modern web technologies.</p>
+            <h3>Quickserve — Local Service Finder Platform</h3>
+            <p class="project-stack"><span class="label">stack:</span> React.js, Node.js, Express.js, MongoDB Atlas, JWT, Axios</p>
+            <ul class="project-desc">
+              <li>Built a full-stack marketplace connecting users with local service providers such as plumbers and electricians.</li>
+              <li>Implemented role-based authentication (user, provider, admin) using JWT and password hashing.</li>
+              <li>Developed RESTful APIs for provider search, service booking, reviews, notifications, and admin approvals.</li>
+              <li>Designed a responsive React frontend with dashboards for booking and provider profile management.</li>
+              <li>Used MongoDB Atlas for data storage and Axios for frontend-backend communication.</li>
+            </ul>
             <div class="project-links">
-              <a href="#" aria-label="View AI Resume Builder source code on GitHub">Code →</a>
-              <a href="#" aria-label="View AI Resume Builder live demo">Live Demo →</a>
-            </div>
+  <a href="https://github.com/vaibhavv1821/QuickServe-Fast-access-to-nearby-services"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="View QuickServe source code on GitHub">
+    Code →
+  </a>
+</div>
           </div>
         </article>
         <article class="project reveal">
@@ -497,14 +523,32 @@
             <span class="terminal-dot yellow"></span>
             <span class="terminal-dot green"></span>
           </div>
-          <img src="https://via.placeholder.com/400x200" alt="Screenshot of the Inventory Tracker app" width="400" height="200" loading="lazy" decoding="async">
+          <!-- <img src="https://via.placeholder.com/400x200" alt="Screenshot of the HashCraft ML-powered hashtag generator" width="400" height="200" loading="lazy" decoding="async"> -->
           <div class="project-body">
-            <h3>Inventory Tracker</h3>
-            <p>A web-based inventory management system for small businesses.</p>
-            <div class="project-links">
-              <a href="#" aria-label="View Inventory Tracker source code on GitHub">Code →</a>
-              <a href="#" aria-label="View Inventory Tracker live demo">Live Demo →</a>
-            </div>
+            <h3>HashCraft — ML-Powered Hashtag Generator</h3>
+            <p class="project-stack"><span class="label">stack:</span> Flask, React.js, Sentence-Transformers, TF-IDF</p>
+            <ul class="project-desc">
+              <li>Built a hashtag generator with a Flask backend and React.js frontend for social media content.</li>
+              <li>Integrated Google Trends data to surface trending, relevant hashtags.</li>
+              <li>Built an analytics dashboard to track hashtag usage and performance.</li>
+              <li>Implemented a semantic search engine using sentence-transformers for hashtag matching.</li>
+              <li>Replaced sentence-transformers with a TF-IDF fallback for deployment, due to the 512MB RAM limit on Render's free tier.</li>
+            </ul>
+          <div class="project-links">
+  <a href="https://github.com/vaibhavv1821/tagcraft"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="View TagCraft source code on GitHub">
+    Code →
+  </a>
+
+  <a href="https://tagcraft.vercel.app"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="View TagCraft live demo">
+    Live Demo →
+  </a>
+</div>
           </div>
         </article>
       </div>
